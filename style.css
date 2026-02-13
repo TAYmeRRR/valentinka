@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #120812;
+    background-image: radial-gradient(circle at 20% 30%, #ff1a4a 0%, transparent 25%),
+                      radial-gradient(circle at 80% 70%, #b32d5c 0%, transparent 35%),
+                      linear-gradient(145deg, #1a0a1a 0%, #2d1223 100%);
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Плавающие сердечки */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart-particle {
+    position: absolute;
+    color: rgba(255, 100, 150, 0.7);
+    font-size: 24px;
+    filter: drop-shadow(0 0 15px #ff4d9e) drop-shadow(0 0 30px #ff1a75);
+    animation: flyHeart 18s infinite linear;
+    user-select: none;
+    z-index: 0;
+}
+
+@keyframes flyHeart {
+    0% {
+        transform: translateY(110vh) translateX(-30px) rotate(0deg) scale(0.3);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20vh) translateX(30px) rotate(720deg) scale(1.8);
+        opacity: 0;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Шапка */
+.header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 100px 100px 50px 50px;
+    margin-bottom: 40px;
+    border: 2px solid rgba(255, 150, 180, 0.5);
+    box-shadow: 0 0 50px rgba(255, 50, 100, 0.5);
+}
+
+.header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 15vw, 6rem);
+    background: linear-gradient(135deg, #ffc0d0, #ff9fbf, #ff7aa8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 40px #ff4d9e);
+    margin-bottom: 15px;
+    animation: headerGlow 3s infinite alternate;
+}
+
+@keyframes headerGlow {
+    from { filter: drop-shadow(0 0 30px #ff4d9e); }
+    to { filter: drop-shadow(0 0 70px #ff1a75) drop-shadow(0 0 120px #ff0066); }
+}
+
+.subtitle {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #ffd9e6;
+    font-family: 'Great Vibes', cursive;
+    text-shadow: 0 0 20px #ff99bb;
+    letter-spacing: 2px;
+}
+
+.names {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: #ffb3cc;
+    margin-top: 15px;
+    background: rgba(255, 200, 220, 0.2);
+    padding: 10px 30px;
+    border-radius: 60px;
+    display: inline-block;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 150, 180, 0.5);
+}
+
+/* Секция с фотографиями (шахматный порядок) */
+.photos-section {
+    margin: 60px 0;
+}
+
+.photo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.photo-item {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 70px;
+    padding: 30px;
+    border: 3px solid rgba(255, 130, 170, 0.6);
+    box-shadow: 0 30px 50px -15px rgba(255, 20, 100, 0.7);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Шахматный порядок */
+.photo-item:nth-child(even) {
+    flex-direction: row-reverse;
+    background: rgba(255, 240, 245, 0.08);
+}
+
+.photo-item:hover {
+    transform: scale(1.02) translateY(-10px);
+    border-color: #ff99cc;
+    box-shadow: 0 40px 70px -10px #ff1a75, 0 0 40px #ff4d9e;
+}
+
+.photo-item::before {
+    content: '❤️';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.03;
+    right: 0;
+    bottom: 0;
+    transform: rotate(20deg);
+    pointer-events: none;
+}
+
+.photo-frame {
+    flex: 0 0 300px;
+    height: 380px;
+    border-radius: 50px;
+    overflow: hidden;
+    border: 6px solid rgba(255, 220, 235, 0.9);
+    box-shadow: 0 25px 40px -8px black, inset 0 0 30px rgba(255, 130, 170, 0.6);
+    background-size: cover;
+    background-position: center;
+    transition: all 0.6s;
+    position: relative;
+    animation: framePulse 4s infinite alternate;
+}
+
+@keyframes framePulse {
+    0% { box-shadow: 0 25px 40px -8px black, inset 0 0 30px #ff80b0; }
+    100% { box-shadow: 0 35px 60px -5px #ff1a75, inset 0 0 50px #ffb0d0; }
+}
+
+.photo-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, transparent 40%, rgba(255, 180, 210, 0.3));
+    pointer-events: none;
+}
+
+.photo-caption {
+    flex: 1;
+    padding: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.7;
+    color: #fff5fa;
+    text-shadow: 2px 2px 10px #ff4d8c, 0 0 30px #ff99bb;
+    font-style: italic;
+    border-left: 5px solid #ff99bb;
+    border-right: 5px solid #ff99bb;
+    border-radius: 50px;
+    background: rgba(255, 200, 220, 0.1);
+    padding: 30px;
+    backdrop-filter: blur(5px);
+    word-break: break-word;
+}
+
+.photo-item:nth-child(even) .photo-caption {
+    border-left: 5px solid #ffb0cc;
+    border-right: 5px solid #ffb0cc;
+    text-align: right;
+}
+
+/* Красивая цитата между фото */
+.quote-divider {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 2.5rem;
+    color: #ffb0d0;
+    animation: dividerPulse 2s infinite;
+    filter: drop-shadow(0 0 20px #ff4d9e);
+}
+
+@keyframes dividerPulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Кнопка сюрприза */
+.surprise-wrapper {
+    text-align: center;
+    margin: 100px 0 60px;
+    position: relative;
+}
+
+.surprise-btn {
+    background: linear-gradient(45deg, #ff1a5e, #ff4d94, #ff80b3, #ff1a5e);
+    background-size: 300% 300%;
+    border: 5px solid white;
+    color: white;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    font-family: 'Great Vibes', cursive;
+    padding: 30px 80px;
+    border-radius: 150px;
+    cursor: pointer;
+    box-shadow: 0 0 80px #ff1a75, 0 0 150px #ff3388;
+    animation: gradientFlow 4s infinite, btnPulse 2s infinite;
+    transition: all 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-weight: bold;
+    position: relative;
+    z-index: 30;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes btnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.surprise-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 120px #ff0066, 0 0 200px #ff4d9e;
+    border-color: #fff0f7;
+}
+
+.surprise-message {
+    background: rgba(40, 10, 25, 0.95);
+    backdrop-filter: blur(40px);
+    border: 6px solid #ffb0d0;
+    border-radius: 120px;
+    padding: 50px;
+    margin: 60px auto 0;
+    max-width: 900px;
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    font-family: 'Great Vibes', cursive;
+    color: #fff0fc;
+    text-shadow: 0 0 60px #ff4d9e, 0 0 120px #ff1a75;
+    animation: messageRise 0.8s;
+    box-shadow: 0 0 150px #ff1a75;
+    line-height: 1.5;
+}
+
+@keyframes messageRise {
+    0% { opacity: 0; transform: scale(0.3) translateY(100px); }
+    70% { transform: scale(1.05) translateY(-10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hidden {
+    display: none;
+}
+
+/* Футер */
+.footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(20, 5, 15, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 100px 100px 0 0;
+    border-top: 3px solid #ff99bb;
+    margin-top: 60px;
+}
+
+.footer-text {
+    font-size: 1.8rem;
+    font-family: 'Great Vibes', cursive;
+    color: #ffc0d5;
+    text-shadow: 0 0 30px #ff4d8c;
+    letter-spacing: 3px;
+}
+
+.footer-hearts {
+    font-size: 3rem;
+    letter-spacing: 20px;
+    animation: heartsWave 2s infinite;
+    margin-top: 15px;
+}
+
+@keyframes heartsWave {
+    0%, 100% { filter: drop-shadow(0 0 10px #ff4d8c); }
+    50% { filter: drop-shadow(0 0 40px #ff1a75) drop-shadow(0 0 80px #ff0066); }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 800px) {
+    .photo-item {
+        flex-direction: column !important;
+        gap: 25px;
+        padding: 25px;
+    }
+    
+    .photo-item:nth-child(even) .photo-caption {
+        text-align: center;
+    }
+    
+    .photo-frame {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1.3;
+    }
+    
+    .photo-caption {
+        text-align: center;
+        border-left: none;
+        border-right: none;
+        border-top: 3px solid #ff99bb;
+        border-bottom: 3px solid #ff99bb;
+        font-size: 1.3rem;
+    }
+    
+    .surprise-btn {
+        padding: 20px 40px;
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .photo-frame {
+        aspect-ratio: 1 / 1.2;
+    }
+    
+    .photo-caption {
+        font-size: 1.2rem;
+        padding: 20px;
+    }
+    
+    .names {
+        font-size: 1.2rem;
+        padding: 8px 15px;
+    }
+}
